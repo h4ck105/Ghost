@@ -1,6 +1,7 @@
 # Ghost
 
 ![Ghost](Screenshot_20261215_230444_Termux.png)
+
 ![Ghost](Screenshot_20261215_230454_Termux.png)
 
 Ghost (`GhostWeb.sh`) is a terminal Bash menu toolkit for authorized lab testing, network diagnostics, OSINT checks, and local host inspection in Linux and Termux/proot environments.
