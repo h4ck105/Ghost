@@ -124,7 +124,7 @@ show_category_menu() {
 
     _row_box "4. Subdomains"  "${BLOOD_RED}4.${RESET} ${WHITE}Subdomains${RESET}"  "$c1_w"; printf " "
     _row_box "10. SQLMap"     "${BLOOD_RED}10.${RESET} ${WHITE}SQLMap${RESET}"     "$c2_w"; printf " "
-    _row_box "16. Session Log""${BLOOD_RED}16.${RESET} ${WHITE}Session Log${RESET}" "$c3_w"; echo ""
+    _row_box "16. Session Log"${BLOOD_RED}16.${RESET} ${WHITE}Session Log${RESET}" "$c3_w"; echo ""
 
     _row_box "5. Dir Enum"    "${BLOOD_RED}5.${RESET} ${WHITE}Dir Enum${RESET}"    "$c1_w"; printf " "
     _row_box "11. Hydra"      "${BLOOD_RED}11.${RESET} ${WHITE}Hydra${RESET}"      "$c2_w"; printf " "
