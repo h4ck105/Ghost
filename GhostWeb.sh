@@ -23,8 +23,8 @@ mkdir -p "$LOG_DIR"
 
 show_banner() {
     clear
-    printf "%b%s%b\n" "$R1" "  ▄████  ██░ ██  ▒█████    ██████ ▄▄▄█████▓" "$RESET"
-    printf "%b%s%b\n" "$R1" "  █▒ ▀█▒▓██░ ██▒▒██▒  ██▒▒██    ▒ ▓  ██▒ ▓▒" "$RESET"
+    printf "%b%s%b\n" "$R1" "▄████  ██░ ██  ▒█████    ██████ ▄▄▄█████▓" "$RESET"
+    printf "%b%s%b\n" "$R1" " ██▒ ▀█▒▓██░ ██▒▒██▒  ██▒▒██    ▒ ▓  ██▒ ▓▒" "$RESET"
     printf "%b%s%b\n" "$R2" "▒██░▄▄▄░▒██▀▀██░▒██░  ██▒░ ▓██▄   ▒ ▓██░ ▒░" "$RESET"
     printf "%b%s%b\n" "$R2" "░▓█  ██▓░▓█ ░██ ▒██   ██░  ▒   ██▒░ ▓██▓ ░ " "$RESET"
     printf "%b%s%b\n" "$R3" "░▒▓███▀▒░▓█▒░██▓░ ████▓▒░▒██████▒▒  ▒██▒ ░ " "$RESET"
@@ -124,15 +124,15 @@ show_category_menu() {
 
     _row_box "4. Subdomains"  "${BLOOD_RED}4.${RESET} ${WHITE}Subdomains${RESET}"  "$c1_w"; printf " "
     _row_box "10. SQLMap"     "${BLOOD_RED}10.${RESET} ${WHITE}SQLMap${RESET}"     "$c2_w"; printf " "
-    _row_box "16. Session Log" "${BLOOD_RED}16.${RESET} ${WHITE}Session Log${RESET}" "$c3_w"; echo ""
+    _row_box "16. Session Log"${BLOOD_RED}16.${RESET} ${WHITE}Session Log${RESET}" "$c3_w"; echo ""
 
     _row_box "5. Dir Enum"    "${BLOOD_RED}5.${RESET} ${WHITE}Dir Enum${RESET}"    "$c1_w"; printf " "
     _row_box "11. Hydra"      "${BLOOD_RED}11.${RESET} ${WHITE}Hydra${RESET}"      "$c2_w"; printf " "
-    _row_box "17. Sockets"    "${BLOOD_RED}17.${RESET} ${WHITE}Sockets${RESET}"    "$c3_w"; echo ""
+    _row_box "17. Net/Procs"  "${BLOOD_RED}17.${RESET} ${WHITE}Net/Procs${RESET}"  "$c3_w"; echo ""
 
     _row_box "6. Tech/HTTP"   "${BLOOD_RED}6.${RESET} ${WHITE}Tech/HTTP${RESET}"   "$c1_w"; printf " "
     _row_box "12. Web Vuln"   "${BLOOD_RED}12.${RESET} ${WHITE}Web Vuln${RESET}"   "$c2_w"; printf " "
-    _row_box "18. Processes"  "${BLOOD_RED}18.${RESET} ${WHITE}Processes${RESET}"  "$c3_w"; echo ""
+    _row_box "18. hping3"     "${BLOOD_RED}18.${RESET} ${WHITE}hping3${RESET}"     "$c3_w"; echo ""
 
     _bot_box "$c1_w"; printf " "
     _bot_box "$c2_w"; printf " "
@@ -423,7 +423,8 @@ view_session_log() {
     reset_screen
 }
 
-check_active_sockets() {
+check_sockets_and_procs() {
+    echo -e "${CYAN}=== Active Sockets ===${RESET}"
     if command -v ss &>/dev/null; then
         ss -tulnp
     elif command -v netstat &>/dev/null; then
@@ -432,12 +433,23 @@ check_active_sockets() {
         echo -e "${RED}[!] Install iproute2 (ss) or net-tools (netstat).${RESET}"
     fi
     echo ""
+    echo -e "${CYAN}=== Running Processes ===${RESET}"
+    ps -ef
+    echo ""
     read -rp "Press Enter to continue..."
     reset_screen
 }
 
-check_processes() {
-    ps -ef
+run_hping3_probe() {
+    require_cmd "hping3" || return
+    read -rp "Enter AUTHORIZED target IP/Host: " target
+    read -rp "Enter target port (e.g. 80): " port
+    if [[ -n "$target" && -n "$port" ]]; then
+        log_action "hping3 3-packet SYN probe on $target:$port"
+        hping3 -S -p "$port" -c 3 "$target"
+    else
+        echo -e "${RED}[!] Target and port are required.${RESET}"
+    fi
     echo ""
     read -rp "Press Enter to continue..."
     reset_screen
@@ -467,8 +479,8 @@ while true; do
         14) run_sherlock_osint ;;
         15) run_metasploit ;;
         16) view_session_log ;;
-        17) check_active_sockets ;;
-        18) check_processes ;;
+        17) check_sockets_and_procs ;;
+        18) run_hping3_probe ;;
         0)
             show_exit_banner
             sleep 1
@@ -480,4 +492,3 @@ while true; do
             ;;
     esac
 done
-
